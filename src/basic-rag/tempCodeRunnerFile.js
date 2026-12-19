@@ -1,2 +1,1 @@
-
-// async function indexDocuments(filePath) {
+ return embeddings.data.map((item) => item.embedding);

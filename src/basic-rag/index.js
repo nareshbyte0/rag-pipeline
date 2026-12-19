@@ -1,16 +1,16 @@
 import { loadDocument } from "./loadDocument.js";
 import { chunkDocument } from "./chunkDocument.js";
-
-
-  const filePath = "./src/docs/sam.txt";
+import { createEmbeddings } from "./createEmbedding.js";
+import { storeEmbeddings } from "./storeEmbeddings.js";
+const filePath = "./src/docs/sam.txt";
  
 
-// async function indexDocuments(filePath) {
+ 
   const data = await loadDocument(filePath);
 
-  const chunks = chunkDocument(data);
+  const chunks =await chunkDocument(data);
 
-//   const embeddings = await createEmbeddings(chunks);
-
-//   await storeEmbeddings(filePath, chunks, embeddings);
-// }
+  const embeddings = await createEmbeddings(chunks);
+      // console.log(embeddings);
+  await storeEmbeddings(filePath, chunks, embeddings);
+ 
