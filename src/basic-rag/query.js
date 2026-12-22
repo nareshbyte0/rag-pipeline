@@ -1,0 +1,13 @@
+import { createEmbeddings } from "./createEmbedding.js";
+import { retrieveChunks } from "./retrieveChunks.js";
+import {buildContext} from "./buildContext.js";
+const query = "when was sam altman born?";
+
+const [embedding]= await createEmbeddings([query]);
+
+const relevantChunks= await retrieveChunks(embedding);
+
+
+const context =buildContext(relevantChunks);
+
+console.log("Context", context);
