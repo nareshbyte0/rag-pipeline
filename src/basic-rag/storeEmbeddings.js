@@ -3,7 +3,7 @@ import "dotenv/config";
 
 import { VECTOR_DIMENSION } from "./config.js";
 
-//import { randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 const qdrant = new QdrantClient({
   url: process.env.QDRANT_HOST,
@@ -20,7 +20,7 @@ if (!exists) {
 
 export async function storeEmbeddings(filePath, chunks, embeddings) {
   const points = chunks.map((chunk, index) => ({
-    id: index+1,
+    id: randomUUID(),
     vector: embeddings[index],
     payload: { text: chunk, filePath: filePath, paragraphIndex: index + 1 },
   }));
